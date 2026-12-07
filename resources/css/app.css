@@ -1,0 +1,172 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/*
+ * Design system SYNTERA (palet cincin Olimpiade: biru, kuning, hitam, hijau, merah).
+ * Biru tua #064F75, Biru #0077B3 / #0085C7, Kuning #F4C300, Hijau #009F3D, Merah #DF0024, latar #F4F7F9.
+ * Font: Plus Jakarta Sans (teks dan judul).
+ */
+@theme {
+    --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+    --color-navy-50: #eef6fb;
+    --color-navy-100: #dbe8f1;
+    --color-navy-200: #bcd5e5;
+    --color-navy-500: #5a6f7d;
+    --color-navy-700: #006aa8;
+    --color-navy-800: #0085c7;
+    --color-navy-950: #08598f;
+
+    --color-gold-100: #fff3c9;
+    --color-gold-300: #ffd95a;
+    --color-gold-500: #ffc72c;
+    --color-gold-700: #a05f00;
+
+    --color-paper: #f7efd6;
+    --color-ink: #14202b;
+    --color-paper-soft: #fcf8ea;
+
+    /* Warna kartu statistik dasbor */
+    --color-stat-biru: #0085c7;
+    --color-stat-langit: #3aa5de;
+    --color-stat-hijau: #009f3d;
+    --color-stat-marun: #df0024;
+    --color-stat-oranye: #d99a00;
+    --color-stat-merah: #df0024;
+    --color-stat-emas: #ffc72c;
+    --color-stat-ungu: #1c2127;
+
+    --shadow-kartu: 0 1px 2px rgb(16 20 24 / 0.06), 0 6px 18px rgb(16 20 24 / 0.07);
+}
+
+@layer base {
+    html {
+        @apply bg-paper font-sans text-ink antialiased;
+    }
+
+    h1,
+    h2 {
+        @apply font-display;
+    }
+
+    /* Playfair Display memakai angka old-style secara bawaan ("0" tampak seperti "o"); paksa angka lurus. */
+    .font-display,
+    h1,
+    h2 {
+        font-variant-numeric: lining-nums;
+        font-feature-settings: 'lnum' 1;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-gold-500;
+    }
+}
+
+@layer components {
+    .kartu {
+        @apply rounded-xl border border-navy-100 bg-white shadow-kartu;
+    }
+
+    .judul-halaman {
+        @apply font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl;
+    }
+
+    .label {
+        @apply mb-1 block text-sm font-medium text-navy-800;
+    }
+
+    .input {
+        @apply block w-full rounded-lg border border-navy-200 bg-white px-3 py-2 text-sm text-ink shadow-sm placeholder:text-navy-500/60 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/30;
+    }
+
+    .galat {
+        @apply mt-1 text-xs font-medium text-red-700;
+    }
+
+    .btn-navy,
+    .btn-gold,
+    .btn-ghost,
+    .btn-bahaya {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-navy {
+        @apply bg-navy-800 text-white hover:bg-navy-950;
+    }
+
+    .btn-gold {
+        @apply bg-gold-500 text-ink hover:bg-gold-300;
+    }
+
+    .btn-ghost {
+        @apply border border-navy-200 bg-white text-navy-800 hover:bg-navy-50;
+    }
+
+    .btn-bahaya {
+        @apply bg-red-700 text-white hover:bg-red-800;
+    }
+
+    /* Setelah varian agar menimpa padding bawaan. */
+    .btn-kecil {
+        @apply px-3 py-1.5 text-xs;
+    }
+
+    .th {
+        @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-navy-700;
+    }
+
+    .td {
+        @apply px-4 py-3 align-middle text-sm text-ink;
+    }
+
+    /* Tampilan HTML laporan (partial yang sama dipakai untuk PDF dengan CSS terpisah). */
+    .laporan-isi h3 {
+        @apply mb-2 mt-6 font-display text-base font-bold text-navy-800 first:mt-0;
+    }
+
+    .laporan-isi table {
+        @apply w-full border-collapse text-sm;
+    }
+
+    .laporan-isi th {
+        @apply bg-navy-50 px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-navy-700;
+    }
+
+    .laporan-isi td {
+        @apply border-t border-navy-100 px-3 py-2 align-top;
+    }
+
+    .laporan-isi .kanan {
+        @apply text-right tabular-nums;
+    }
+
+    .laporan-isi tr.sub td {
+        @apply font-semibold;
+    }
+
+    .laporan-isi tr.total td {
+        @apply bg-gold-100 font-bold;
+    }
+
+    .laporan-isi .kosong,
+    .laporan-isi .catatan {
+        @apply text-xs italic text-navy-500;
+    }
+
+    .laporan-isi .catatan {
+        @apply mt-1;
+    }
+
+    .badge {
+        @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset;
+    }
+}
