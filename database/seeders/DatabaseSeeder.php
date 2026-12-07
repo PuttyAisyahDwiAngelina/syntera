@@ -54,10 +54,10 @@ class DatabaseSeeder extends Seeder
             $this->seedAkunDanKategori();
             $this->seedVendorDanSponsor();
             $this->seedKegiatan();
-            $this->seedRabSeminarGizi();     // RAB disetujui + realisasi + invoice + reimbursement
-            $this->seedRabWorkshop();        // dua versi: AB-01
-            $this->seedRabPublicSpeaking();  // RAB diajukan, menunggu Utama
-            $this->seedDanaSponsor();        // AB-10
+            $this->seedRabSeminarGizi();     
+            $this->seedRabWorkshop();        
+            $this->seedRabPublicSpeaking();  
+            $this->seedDanaSponsor();        
         });
     }
 
