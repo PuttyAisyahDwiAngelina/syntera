@@ -119,5 +119,18 @@
                 </tbody>
             </table>
         </div>
+
+        @if ($terbaru->hasPages())
+            <nav class="flex flex-wrap items-center justify-between gap-3 border-t border-navy-100 px-5 py-3" aria-label="Halaman pengeluaran">
+                <p class="text-xs text-navy-500">
+                    Menampilkan {{ $terbaru->firstItem() }}–{{ $terbaru->lastItem() }} dari {{ $terbaru->total() }} pengeluaran
+                </p>
+                <div class="flex items-center gap-2">
+                    <button type="button" wire:click="previousPage" class="btn-ghost btn-kecil" @disabled($terbaru->onFirstPage())>« Sebelumnya</button>
+                    <span class="text-xs font-semibold text-navy-700">Halaman {{ $terbaru->currentPage() }} dari {{ $terbaru->lastPage() }}</span>
+                    <button type="button" wire:click="nextPage" class="btn-ghost btn-kecil" @disabled(! $terbaru->hasMorePages())>Berikutnya »</button>
+                </div>
+            </nav>
+        @endif
     </section>
 </div>

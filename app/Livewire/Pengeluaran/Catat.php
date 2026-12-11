@@ -12,12 +12,17 @@ use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Title;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 /** Pencatatan pengeluaran terhadap pos RAB disetujui (KF-020, AB-04). Pengeluaran ini kemudian dilengkapi invoice. */
 #[Title('Catat Pengeluaran')]
 class Catat extends Component
 {
     use MenanganiAturan;
+    use WithPagination;
+
+    /** Jumlah baris "Pengeluaran terbaru saya" per halaman. */
+    private const PER_HALAMAN = 8;
 
     public ?int $idKegiatan = null;
 
@@ -161,8 +166,7 @@ class Catat extends Component
                 ->with(['kegiatan:id_kegiatan,nama_kegiatan', 'vendor:id_vendor,nama_vendor', 'invoice'])
                 ->where('id_user', auth()->id())
                 ->latest('id_pengeluaran')
-                ->limit(8)
-                ->get(),
+                ->paginate(self::PER_HALAMAN),
         ]);
     }
 }
